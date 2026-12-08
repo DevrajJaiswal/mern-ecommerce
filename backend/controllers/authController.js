@@ -1,12 +1,23 @@
 import User from "../models/User.js";
 import bcrypt from "bcryptjs";
 import validator from "validator";
+import jwt from 'jsonwebtoken'
+
+const JWT_SECRET = process.env.JWT_SECRET || 'Jwt$trong$ecret';
 
 export const signupUser = async (req, res) => {
     try {
         const { name, email, password } = req.body;
 
-        const { isValid, message } = validateUserInput(name, email, password);
+        if (!name || !email || !password) {
+            return { isValid: false, message: "Please provide all required fields" };
+        }
+
+        if (name.length < 3) {
+            return { isValid: false, message: "Name must be at least 3 characters long" };
+        }
+
+        const { isValid, message } = validateUserInput(email, password);
 
         if (!isValid) {
             return res.status(400).json({ message });
@@ -33,15 +44,36 @@ export const signupUser = async (req, res) => {
     }
 };
 
-function validateUserInput(name, email, password) {
-    if (!name || !email || !password) {
-        return { isValid: false, message: "Please provide all required fields" };
-    }
+export const loginUser = async (req, res) => {
+    const { email, password } = req.body;
 
-    if (name.length < 3) {
-        return { isValid: false, message: "Name must be at least 3 characters long" };
-    }
+    try {
+        const { isValid, message } = validateUserInput(email, password);
 
+        if (!isValid) {
+            return res.status(400).json({ message });
+        }
+
+        const user = await User.findOne({ email });
+        if (!user) {
+            return res.status(404).json({ message: "User not found" });
+        }
+
+        const isPasswordValid = await bcrypt.compare(password, user.password);
+        if (!isPasswordValid) {
+            return res.status(401).json({ message: "Invalid credentials" });
+        }
+
+        const token = jwt.sign({ id: user._id, email: user.email }, JWT_SECRET, { expiresIn: '1h' });
+
+        res.status(200).json({ message: "Login successful", token, user: { id: user._id, name: user.name, email: user.email } });
+
+    } catch (error) {
+        res.status(500).json({ message: "Internal server error" });
+    }
+}
+
+function validateUserInput(email, password) {
     if (!validator.isEmail(email)) {
         return { isValid: false, message: "Please enter a valid email address" };
     }
