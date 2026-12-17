@@ -1,9 +1,12 @@
-import {createBrowserRouter, RouterProvider} from "react-router";
+import { createBrowserRouter, RouterProvider } from "react-router";
 
 import Home from "./pages/Home.jsx";
 import Login from "./pages/Login.jsx";
 import ProductDetails from "./pages/ProductDetails.jsx";
 import Signup from "./pages/Signup.jsx";
+import AddProduct from "./admin/AddProduct.jsx";
+import ProductList from "./admin/ProductList.jsx";
+import EditProduct from "./admin/EditProduct.jsx";
 
 const router = createBrowserRouter([
   {
@@ -15,7 +18,19 @@ const router = createBrowserRouter([
     element: <Login />
   },
   {
-    path: "/product/:id",
+    path: "admin/products",
+    element: <ProductList />
+  }, 
+  {
+    path: "admin/products/add",
+    element: <AddProduct />
+  },  
+  {
+    path: "admin/products/edit/:productId",
+    element: <EditProduct />
+  },
+  {
+    path: "admin/products/details/:id",
     element: <ProductDetails />
   },
   {

@@ -12,6 +12,19 @@ export const createProduct = async (req, res) => {
     }
 }
 
+export const getProduct = async (req, res) => {
+    try {
+        console.log(req.params);
+        const product = await Product.findOne({_id: req.params.id});
+
+        if (product) {
+            res.status(200).json(product);
+        }
+    } catch(error) {
+        res.status(500).json({message: 'Server Error', error})
+    }
+}
+
 export const getProducts = async (req, res) => {
     try {
         const products = await Product.find({}).sort({createdAt: -1});
