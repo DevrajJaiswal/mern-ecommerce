@@ -18,20 +18,24 @@ const router = createBrowserRouter([
     element: <Login />
   },
   {
-    path: "admin/products",
+    path: "/admin/products",
     element: <ProductList />
   }, 
   {
-    path: "admin/products/add",
+    path: "/admin/products/add",
     element: <AddProduct />
   },  
   {
-    path: "admin/products/edit/:productId",
+    path: "/admin/products/edit/:productId",
     element: <EditProduct />
   },
   {
-    path: "admin/products/details/:id",
+    path: "/products/detail/:id",
     element: <ProductDetails />
+  },
+  {
+    path: "/products/:productId",
+    element: <ProductDetails/>
   },
   {
     path: "/signup",
