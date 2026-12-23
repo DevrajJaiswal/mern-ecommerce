@@ -1,4 +1,4 @@
-import { createBrowserRouter, RouterProvider } from "react-router";
+import { createBrowserRouter, Outlet, RouterProvider } from "react-router";
 
 import Home from "./pages/Home.jsx";
 import Login from "./pages/Login.jsx";
@@ -7,39 +7,59 @@ import Signup from "./pages/Signup.jsx";
 import AddProduct from "./admin/AddProduct.jsx";
 import ProductList from "./admin/ProductList.jsx";
 import EditProduct from "./admin/EditProduct.jsx";
+import Navbar from "./components/Navbar.jsx";
+import Cart from "./pages/Cart.jsx";
+
+function Layout() {
+  return (
+    <>
+      <Navbar />
+      <Outlet />
+    </>
+  )
+}
 
 const router = createBrowserRouter([
   {
-    path: "/",
-    element: <Home />
-  },
-  {
-    path: "/login",
-    element: <Login />
-  },
-  {
-    path: "/admin/products",
-    element: <ProductList />
-  }, 
-  {
-    path: "/admin/products/add",
-    element: <AddProduct />
-  },  
-  {
-    path: "/admin/products/edit/:productId",
-    element: <EditProduct />
-  },
-  {
-    path: "/products/detail/:id",
-    element: <ProductDetails />
-  },
-  {
-    path: "/products/:productId",
-    element: <ProductDetails/>
-  },
-  {
-    path: "/signup",
-    element: <Signup />
+    element: <Layout />,
+    children: [
+      {
+        path: "/",
+        element: <Home />
+      },
+      {
+        path: "/login",
+        element: <Login />
+      },
+      {
+        path: "/admin/products",
+        element: <ProductList />
+      },
+      {
+        path: "/admin/products/add",
+        element: <AddProduct />
+      },
+      {
+        path: "/admin/products/edit/:productId",
+        element: <EditProduct />
+      },
+      {
+        path: "/products/detail/:id",
+        element: <ProductDetails />
+      },
+      {
+        path: "/products/:productId",
+        element: <ProductDetails />
+      },
+      {
+        path: "/signup",
+        element: <Signup />
+      },
+      {
+        path: "/cart",
+        element: <Cart />
+      }
+    ]
   }
 ]);
 

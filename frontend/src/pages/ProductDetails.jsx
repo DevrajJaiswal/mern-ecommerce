@@ -10,6 +10,7 @@ export default function ProductDetails() {
   const [product, setProduct] = useState(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
+  const userId = localStorage.getItem('userId');
 
   useEffect(() => {
     const controller = new AbortController();
@@ -49,6 +50,30 @@ export default function ProductDetails() {
     };
 
   }, [productId]);
+
+  const addToCart = async (productId) => {
+    if (!userId) {
+      alert('Please login to add itmes in your cart.');
+      return;
+    }
+    try {
+      const res = await api.post('/cart/add', {
+        userId,
+        productId
+      })
+
+      if (res.status === 200) {
+        alert(res.data.message);
+      }
+
+    } catch (error) {
+      console.error(error.response?.data?.message, error)
+    }
+
+    window.dispatchEvent(
+        new Event('cartUpdated')
+    );
+  }
 
   // Loading State
   if (loading) {
@@ -94,7 +119,7 @@ export default function ProductDetails() {
         {/* Back Button */}
         <button
           onClick={() => navigate(-1)}
-          className="mb-8 text-sm font-semibold text-gray-500 hover:text-indigo-600"
+          className="mb-8 text-sm font-semibold text-gray-500 hover:text-indigo-600 cursor-pointer"
         >
           ← Back
         </button>
@@ -145,8 +170,8 @@ export default function ProductDetails() {
             {/* Stock Information */}
             <div className="mt-6">
               <span className={`text-sm font-semibold ${product.stock > 0
-                  ? "text-green-600"
-                  : "text-red-600"
+                ? "text-green-600"
+                : "text-red-600"
                 }`}>
                 {product.stock > 0
                   ? `In Stock (${product.stock} available)`
@@ -157,7 +182,8 @@ export default function ProductDetails() {
             {/* Action Button */}
             <button
               disabled={product.stock <= 0}
-              className="mt-8 w-full rounded-xl bg-indigo-600 px-6 py-4 text-sm font-semibold text-white transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
+              onClick={() => addToCart(productId)}
+              className="mt-8 w-full rounded-xl bg-indigo-600 px-6 py-4 text-sm font-semibold text-white transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
             >
               Add to Cart
             </button>

@@ -30,10 +30,10 @@ export default function Login() {
 
         try {
             const response = await api.post('/auth/login', formData);
-
             if (response.status === 200) {
                 const { token } = response.data;
                 localStorage.setItem('token', token);
+                localStorage.setItem('userId', response.data.user['id']);
                 navigate('/');
             }
         } catch (error) {
