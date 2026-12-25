@@ -9,6 +9,8 @@ import ProductList from "./admin/ProductList.jsx";
 import EditProduct from "./admin/EditProduct.jsx";
 import Navbar from "./components/Navbar.jsx";
 import Cart from "./pages/Cart.jsx";
+import CheckoutAddress from "./pages/CheckoutAddress.jsx";
+import Checkout from "./pages/Checkout.jsx";
 
 function Layout() {
   return (
@@ -58,7 +60,14 @@ const router = createBrowserRouter([
       {
         path: "/cart",
         element: <Cart />
-      }
+      },
+      {
+        path: "/checkout-address",
+        element: <CheckoutAddress/>
+      },      {
+        path: "/checkout",
+        element: <Checkout/>
+      },
     ]
   }
 ]);
