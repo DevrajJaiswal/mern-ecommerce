@@ -1,10 +1,18 @@
 import express from 'express';
-import { createOrder, getOrderDetails } from '../controllers/orderController.js';
+import { createOrder, getAllCustomerSpecificOrders, getAllOrders, getOrderDetails, updateOrderStatus } from '../controllers/orderController.js';
 
 const Router = express.Router();
 
 Router.post('/create', createOrder);
 
+Router.get('/:userId', getAllCustomerSpecificOrders);
+
+// Commong routes for Admin and Customer
 Router.get('/:orderId', getOrderDetails);
+
+// Admin routes
+Router.get('/', getAllOrders);
+
+Router.put('/:orderId', updateOrderStatus);
 
 export default Router;

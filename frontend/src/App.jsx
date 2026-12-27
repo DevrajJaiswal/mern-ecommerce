@@ -12,6 +12,7 @@ import Cart from "./pages/Cart.jsx";
 import CheckoutAddress from "./pages/CheckoutAddress.jsx";
 import Checkout from "./pages/Checkout.jsx";
 import CheckoutSuccess from "./pages/CheckoutSuccess.jsx";
+import OrderList from "./admin/OrderList.jsx";
 
 function Layout() {
   return (
@@ -45,6 +46,10 @@ const router = createBrowserRouter([
       {
         path: "/admin/products/edit/:productId",
         element: <EditProduct />
+      },
+      {
+        path: "/admin/orders",
+        element: <OrderList/>
       },
       {
         path: "/products/detail/:id",

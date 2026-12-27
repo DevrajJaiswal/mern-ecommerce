@@ -115,3 +115,88 @@ export const getOrderDetails = async (req, res) => {
         });
     }
 };
+
+export const getAllCustomerSpecificOrders = async (req, res) => {
+    try {
+        const orders = await Order.find({userId: req.params.userId})
+            .sort({ createdAt: -1 });
+
+        return res.status(200).json({
+            message: "Orders fetched successfully",
+            orders
+        });
+
+    } catch (error) {
+        return res.status(500).json({
+            message: "Server error",
+            error: error.message
+        });
+    }
+}
+
+// Admin Routes
+export const getAllOrders = async (req, res) => {
+    try {
+        const orders = await Order.find({})
+            .sort({ createdAt: -1 });
+
+        return res.status(200).json({
+            message: "Orders fetched successfully",
+            orders
+        });
+
+    } catch (error) {
+        return res.status(500).json({
+            message: "Server error",
+            error: error.message
+        });
+    }
+};
+
+export const updateOrderStatus = async (req, res) => {
+    try {
+        const { orderId } = req.params;
+        const { status } = req.body;
+
+        const allowedStatuses = [
+            "Placed",
+            "Processing",
+            "Shipped",
+            "Delivered",
+            "Cancelled"
+        ];
+
+        if (!status || !allowedStatuses.includes(status)) {
+            return res.status(400).json({
+                message: "Invalid order status"
+            });
+        }
+
+        const order = await Order.findByIdAndUpdate(
+            orderId,
+            { status },
+            {
+                new: true,
+                runValidators: true
+            }
+        );
+
+        if (!order) {
+            return res.status(404).json({
+                message: "Order not found"
+            });
+        }
+
+        return res.status(200).json({
+            message: "Order status updated successfully",
+            order
+        });
+
+    } catch (error) {
+        return res.status(500).json({
+            message: "Server error",
+            error: error.message
+        });
+    }
+};
+
