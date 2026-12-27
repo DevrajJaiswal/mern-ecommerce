@@ -23,7 +23,7 @@ export default function CheckoutSuccess() {
                 setLoading(true);
                 setError("");
 
-                const res = await api.get(`/order/${orderId}`);
+                const res = await api.get(`/orders/${orderId}`);
 
                 setOrderDetails(res.data.orderDetails);
 

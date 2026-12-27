@@ -18,7 +18,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/products', productRoutes);
 app.use('/api/cart', cartRoutes);
 app.use('/api/address', addressRoute);
-app.use('/api/order', orderRouter);
+app.use('/api/orders', orderRouter);
 connectDB();
 
 app.get('/', (req, res) => {

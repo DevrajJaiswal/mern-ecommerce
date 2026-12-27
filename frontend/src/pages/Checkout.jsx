@@ -54,7 +54,7 @@ export default function Checkout() {
         const addr = address.find((addr) => addr._id === selectedAddress);
 
         try {
-            const res = await api.post('/order/create', {
+            const res = await api.post('/orders/create', {
                 userId,
                 address: addr,
                 paymentMethod: "COD"
