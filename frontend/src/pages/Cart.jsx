@@ -197,7 +197,7 @@ export default function Cart() {
                 </div>
 
                 <button
-                    className="w-full mt-5 bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700"
+                    className="w-full mt-5 bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 cursor-pointer"
                     onClick={() => navigate('/checkout')}
                 >
                     Proceed to Checkout

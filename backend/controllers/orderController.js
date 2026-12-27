@@ -1,3 +1,4 @@
+import mongoose from "mongoose";
 import Order from "../models/Order.js";
 import Cart from "../models/Cart.js";
 import Product from "../models/Product.js";
@@ -73,6 +74,38 @@ export const createOrder = async (req, res) => {
         return res.status(201).json({
             message: "Order placed successfully",
             orderDetails: order
+        });
+
+    } catch (error) {
+        return res.status(500).json({
+            message: "Server error",
+            error: error.message
+        });
+    }
+};
+
+export const getOrderDetails = async (req, res) => {
+    try {
+        const { orderId } = req.params;
+
+        // Validate order ID
+        if (!mongoose.Types.ObjectId.isValid(orderId)) {
+            return res.status(400).json({
+                message: "Invalid order ID"
+            });
+        }
+
+        const orderDetails = await Order.findById(orderId);
+
+        if (!orderDetails) {
+            return res.status(404).json({
+                message: "Order not found"
+            });
+        }
+
+        return res.status(200).json({
+            message: "Order details fetched successfully",
+            orderDetails
         });
 
     } catch (error) {
