@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from "react";
 import api from "../api/axios.js";
+import { useNavigate } from "react-router";
 
 export default function Checkout() {
     const userId = localStorage.getItem("userId");
@@ -10,7 +11,14 @@ export default function Checkout() {
     const [selectedAddress, setSelectedAddress] = useState("");
     const [loading, setLoading] = useState(true);
 
+    const navigate = useNavigate();
+
     useEffect(() => {
+        if (!userId) {
+            navigate('/login');
+            return;
+        }
+
         const fetchCheckoutDetails = async () => {
             try {
                 const [cartRes, addressRes] = await Promise.all([
@@ -18,8 +26,13 @@ export default function Checkout() {
                     api.get(`/address/${userId}`)
                 ]);
 
+                if (cartRes.data.cart.items.length === 0) {
+                    navigate('/');
+                }
+
                 setCart(cartRes.data.cart);
                 setAddress(addressRes.data.address);
+                setSelectedAddress(addressRes.data.address[0]._id);
             } catch (error) {
                 console.error("Checkout details fetch failed:", error);
             } finally {
@@ -36,8 +49,40 @@ export default function Checkout() {
             return;
         }
 
-        console.log("Selected Address:", selectedAddress);
-        console.log("Order place processed");
+        setLoading(true);
+
+        const addr = address.find((addr) => addr._id === selectedAddress);
+
+        try {
+            const res = await api.post('/order/create', {
+                userId,
+                address: addr,
+                paymentMethod: "COD"
+            });
+
+            if (res.status === 201) {
+                const orderDetail = res.data.orderDetails;
+
+                window.dispatchEvent(new Event('cartUpdated'));
+
+                navigate(`/checkout/success/${orderDetail._id}`, {
+                    state: { orderDetail }
+                });
+            }
+
+        } catch (error) {
+            console.error(
+                'Order placing failed:',
+                error.response?.data || error.message
+            );
+
+            alert(
+                error.response?.data?.message || 'Order placing failed'
+            );
+
+        } finally {
+            setLoading(false);
+        }
     };
 
     if (loading) {
@@ -86,8 +131,8 @@ export default function Checkout() {
                                 <label
                                     key={addr._id}
                                     className={`flex cursor-pointer gap-3 rounded-lg border p-4 transition ${selectedAddress === addr._id
-                                            ? "border-blue-500 bg-blue-50"
-                                            : "border-gray-200 hover:border-gray-400"
+                                        ? "border-blue-500 bg-blue-50"
+                                        : "border-gray-200 hover:border-gray-400"
                                         }`}
                                 >
                                     <input

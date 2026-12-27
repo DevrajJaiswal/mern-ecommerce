@@ -11,6 +11,7 @@ import Navbar from "./components/Navbar.jsx";
 import Cart from "./pages/Cart.jsx";
 import CheckoutAddress from "./pages/CheckoutAddress.jsx";
 import Checkout from "./pages/Checkout.jsx";
+import CheckoutSuccess from "./pages/CheckoutSuccess.jsx";
 
 function Layout() {
   return (
@@ -64,9 +65,14 @@ const router = createBrowserRouter([
       {
         path: "/checkout-address",
         element: <CheckoutAddress/>
-      },      {
+      },
+      {
         path: "/checkout",
         element: <Checkout/>
+      },
+      {
+        path: "/checkout/success/:orderId",
+        element: <CheckoutSuccess/>
       },
     ]
   }
