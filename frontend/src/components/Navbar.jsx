@@ -72,12 +72,15 @@ export default function Navbar() {
                         <Link to="/signup">Signup</Link>
                     </>
                 ) : (
-                    <button
-                        onClick={logout}
-                        className="bg-red-500 px-4 py-2 rounded cursor-pointer"
-                    >
-                        Logout
-                    </button>
+                    <>
+                        <Link to="/orders">My Orders</Link>
+                        <button
+                            onClick={logout}
+                            className="bg-red-500 px-4 py-2 rounded cursor-pointer"
+                        >
+                            Logout
+                        </button>
+                    </>
                 )}
 
             </div>

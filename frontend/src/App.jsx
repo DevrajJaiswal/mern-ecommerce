@@ -13,6 +13,8 @@ import CheckoutAddress from "./pages/CheckoutAddress.jsx";
 import Checkout from "./pages/Checkout.jsx";
 import CheckoutSuccess from "./pages/CheckoutSuccess.jsx";
 import OrderList from "./admin/OrderList.jsx";
+import OrderHistory from "./pages/OrderHistory.jsx";
+import OrderDetails from "./pages/OrderDetails.jsx";
 
 function Layout() {
   return (
@@ -66,6 +68,14 @@ const router = createBrowserRouter([
       {
         path: "/cart",
         element: <Cart />
+      },
+      {
+        path: "/orders",
+        element: <OrderHistory />
+      },
+      {
+        path: "/orders/:orderId",
+        element: <OrderDetails />
       },
       {
         path: "/checkout-address",

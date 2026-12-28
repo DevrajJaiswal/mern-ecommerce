@@ -95,7 +95,7 @@ export const getOrderDetails = async (req, res) => {
             });
         }
 
-        const orderDetails = await Order.findById(orderId);
+        const orderDetails = await Order.findById(orderId).populate('items.productId');
 
         if (!orderDetails) {
             return res.status(404).json({
@@ -158,12 +158,14 @@ export const updateOrderStatus = async (req, res) => {
         const { orderId } = req.params;
         const { status } = req.body;
 
-        const allowedStatuses = [
+        const orderStatuses = [
             "Placed",
             "Processing",
             "Shipped",
             "Delivered",
-            "Cancelled"
+            "Cancelled",
+            "Return Requested",
+            "Returned"
         ];
 
         if (!status || !allowedStatuses.includes(status)) {

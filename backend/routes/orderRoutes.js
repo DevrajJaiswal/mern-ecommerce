@@ -8,7 +8,7 @@ Router.post('/create', createOrder);
 Router.get('/:userId', getAllCustomerSpecificOrders);
 
 // Commong routes for Admin and Customer
-Router.get('/:orderId', getOrderDetails);
+Router.get('/detail/:orderId', getOrderDetails);
 
 // Admin routes
 Router.get('/', getAllOrders);
