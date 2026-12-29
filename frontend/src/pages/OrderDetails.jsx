@@ -61,7 +61,7 @@ export default function OrderDetails() {
             setActionLoading(true);
             setActionMessage("");
 
-            await api.put(`/orders/cancel/${orderId}`);
+            await api.put(`/orders/cancel/${orderId}`, {reason: "No Reason"});
 
             setOrder((prev) => ({
                 ...prev,
@@ -93,7 +93,7 @@ export default function OrderDetails() {
             setActionLoading(true);
             setActionMessage("");
 
-            await api.put(`/orders/return/${orderId}`);
+            await api.put(`/orders/return/${orderId}`, {reason: "No Reason"});
 
             setOrder((prev) => ({
                 ...prev,

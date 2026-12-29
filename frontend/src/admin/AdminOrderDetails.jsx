@@ -21,6 +21,8 @@ export default function AdminOrderDetails() {
         "Delivered",
         "Cancelled",
         "Return Requested",
+        "Return Approved",
+        "Return Rejected",
         "Returned"
     ];
 
@@ -80,7 +82,11 @@ export default function AdminOrderDetails() {
             setError("");
             setMessage("");
 
-            const res = await api.put(`/orders/status/${orderId}`, {
+            const endPoint = selectedStatus.startsWith("Return")
+                ? `/orders/return/${orderId}/status`
+                : `/orders/status/${orderId}`
+
+            const res = await api.put(endPoint, {
                 status: selectedStatus
             });
 
@@ -206,6 +212,40 @@ export default function AdminOrderDetails() {
                     </div>
 
                 </div>
+
+                {/* Return Request Information */}
+                {order.returnRequest?.status !== "Not Requested" && (
+                    <div className="bg-white rounded-xl border shadow-sm p-5 mb-6">
+
+                        <h2 className="text-lg font-semibold mb-4">
+                            Return Request Information
+                        </h2>
+
+                        <div className="space-y-3 text-sm">
+
+                            <p>
+                                <span className="text-gray-500">Reason: </span>
+                                {order.returnRequest?.reason || "N/A"}
+                            </p>
+
+                            <p>
+                                <span className="text-gray-500">Requested At: </span>
+                                {order.returnRequest?.requestedAt
+                                    ? new Date(order.returnRequest.requestedAt).toLocaleString("en-IN")
+                                    : "N/A"}
+                            </p>
+
+                            <p>
+                                <span className="text-gray-500">Return Status: </span>
+                                <span className="font-medium">
+                                    {order.returnRequest?.status}
+                                </span>
+                            </p>
+
+                        </div>
+
+                    </div>
+                )}
 
                 {/* Update Order Status */}
                 <div className="bg-white rounded-xl border shadow-sm p-5 mb-6">

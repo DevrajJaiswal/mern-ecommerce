@@ -118,7 +118,7 @@ export const getOrderDetails = async (req, res) => {
 
 export const getAllCustomerSpecificOrders = async (req, res) => {
     try {
-        const orders = await Order.find({userId: req.params.userId})
+        const orders = await Order.find({ userId: req.params.userId })
             .sort({ createdAt: -1 });
 
         return res.status(200).json({
@@ -165,6 +165,8 @@ export const updateOrderStatus = async (req, res) => {
             "Delivered",
             "Cancelled",
             "Return Requested",
+            "Return Approved",
+            "Return Rejected",
             "Returned"
         ];
 
@@ -197,6 +199,160 @@ export const updateOrderStatus = async (req, res) => {
     } catch (error) {
         return res.status(500).json({
             message: "Server error",
+            error: error.message
+        });
+    }
+};
+
+
+export const cancelOrder = async (req, res) => {
+    const { reason } = req.body;
+
+    try {
+        if (typeof reason !== "string" || !reason.trim()) {
+            return res.status(400).json({
+                message: "Cancellation reason is required"
+            });
+        }
+
+        const order = await Order.findById(req.params.orderId);
+
+        if (!order) {
+            return res.status(404).json({
+                message: "Order not found"
+            });
+        }
+
+        if (!["Placed", "Processing"].includes(order.status)) {
+            return res.status(409).json({
+                message: "Cancellation is not allowed for this order"
+            });
+        }
+
+        order.status = "Cancelled";
+        order.cancellation.reason = reason.trim();
+        order.cancellation.cancelledAt = new Date();
+
+        const updatedOrder = await order.save();
+
+        return res.status(200).json({
+            message: "Order cancelled successfully",
+            order: updatedOrder
+        });
+
+    } catch (error) {
+        console.error("Order cancellation failed:", error);
+
+        return res.status(500).json({
+            message: "Server error",
+            error: error.message
+        });
+    }
+};
+
+export const createReturnRequest = async (req, res) => {
+    const { reason } = req.body;
+
+    try {
+        if (typeof reason !== "string" || !reason.trim()) {
+            return res.status(400).json({
+                message: "Reason is required for return request"
+            });
+        }
+
+        const order = await Order.findById(req.params.orderId);
+
+        if (!order) {
+            return res.status(404).json({
+                message: "Order not found"
+            });
+        }
+
+        if (order.status !== "Delivered") {
+            return res.status(409).json({
+                message: "Return is only allowed for delivered orders"
+            });
+        }
+
+        order.status = "Return Requested";
+        order.returnRequest.reason = reason.trim();
+        order.returnRequest.requestedAt = new Date();
+        order.returnRequest.status = "Pending";
+
+        const updatedOrder = await order.save();
+
+        return res.status(200).json({
+            message: "Return request submitted successfully",
+            updatedOrder
+        });
+
+    } catch (error) {
+        console.error("Server return request failed:", error);
+
+        return res.status(500).json({
+            message: "Server error",
+            error: error.message
+        });
+    }
+};
+
+export const updateReturnRequest = async (req, res) => {
+    const { status } = req.body;
+
+    const returnStatusMap = {
+        "Return Approved": "Approved",
+        "Return Rejected": "Rejected",
+        "Returned": "Completed"
+    };
+
+    try {
+        if (typeof status !== "string" || !status.trim()) {
+            return res.status(400).json({
+                message: "Valid return request status is required"
+            });
+        }
+
+        const cleanStatus = status.trim();
+        const returnStatus = returnStatusMap[cleanStatus];
+
+        if (!returnStatus) {
+            return res.status(400).json({
+                message: "This status update is not allowed"
+            });
+        }
+
+        const order = await Order.findById(req.params.orderId);
+
+        if (!order) {
+            return res.status(404).json({
+                message: "Order not found"
+            });
+        }
+
+        const currentReturnStatus = order.returnRequest?.status;
+        if (currentReturnStatus !== "Pending" && currentReturnStatus !== "Approved") {
+            return res.status(409).json({
+                message: "Return request cannot be updated"
+            });
+        }
+
+        order.status = cleanStatus;
+        order.returnRequest.status = returnStatus;
+
+        const updatedOrder = await order.save();
+
+        return res.status(200).json({
+            message: returnStatus === "Completed"
+                ? "Return completed successfully"
+                : "Return status updated successfully",
+            updatedOrder
+        });
+
+    } catch (error) {
+        console.error("Server error: ", error);
+
+        return res.status(500).json({
+            message: "Return request update failed",
             error: error.message
         });
     }
