@@ -158,7 +158,7 @@ export const updateOrderStatus = async (req, res) => {
         const { orderId } = req.params;
         const { status } = req.body;
 
-        const orderStatuses = [
+        const allowedStatuses = [
             "Placed",
             "Processing",
             "Shipped",

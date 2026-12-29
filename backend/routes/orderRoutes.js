@@ -13,6 +13,6 @@ Router.get('/detail/:orderId', getOrderDetails);
 // Admin routes
 Router.get('/', getAllOrders);
 
-Router.put('/:orderId', updateOrderStatus);
+Router.put('/status/:orderId', updateOrderStatus);
 
 export default Router;
