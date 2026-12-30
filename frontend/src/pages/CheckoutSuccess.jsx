@@ -3,7 +3,7 @@ import { useNavigate, useParams } from "react-router";
 import api from "../api/axios.js";
 
 export default function CheckoutSuccess() {
-    const userId = localStorage.getItem("userId");
+    const token = localStorage.getItem("token");
     const { orderId } = useParams();
 
     const [orderDetails, setOrderDetails] = useState(null);
@@ -13,7 +13,7 @@ export default function CheckoutSuccess() {
     const navigate = useNavigate();
 
     useEffect(() => {
-        if (!userId) {
+        if (!token) {
             navigate("/login");
             return;
         }
@@ -50,7 +50,7 @@ export default function CheckoutSuccess() {
             setLoading(false);
         }
 
-    }, [orderId, userId, navigate]);
+    }, [orderId, token, navigate]);
 
     if (loading) {
         return (

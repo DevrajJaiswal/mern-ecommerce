@@ -4,7 +4,7 @@ import { Link, useNavigate, useParams } from "react-router";
 import api from "../api/axios.js";
 
 export default function OrderDetails() {
-    const userId = localStorage.getItem("userId");
+    const token = localStorage.getItem("token");
     const { orderId } = useParams();
     const navigate = useNavigate();
 
@@ -15,7 +15,7 @@ export default function OrderDetails() {
     const [actionLoading, setActionLoading] = useState(false);
 
     useEffect(() => {
-        if (!userId) {
+        if (!token) {
             navigate("/login");
             return;
         }
@@ -47,7 +47,7 @@ export default function OrderDetails() {
         };
 
         loadOrder();
-    }, [orderId, userId, navigate]);
+    }, [orderId, token, navigate]);
 
     // Cancel Order
     const handleCancelOrder = async () => {

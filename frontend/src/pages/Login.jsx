@@ -33,7 +33,6 @@ export default function Login() {
             if (response.status === 200) {
                 const { token } = response.data;
                 localStorage.setItem('token', token);
-                localStorage.setItem('userId', response.data.user['id']);
                 navigate('/');
             }
         } catch (error) {

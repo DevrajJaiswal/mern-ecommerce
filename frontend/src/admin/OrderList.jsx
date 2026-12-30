@@ -8,11 +8,11 @@ export default function OrderList() {
     const [error, setError] = useState("");
     const [loading, setLoading] = useState(true);
 
-    const userId = localStorage.getItem("userId");
+    const token = localStorage.getItem("token");
     const navigate = useNavigate();
 
     useEffect(() => {
-        if (!userId) {
+        if (!token) {
             navigate("/login");
             return;
         }
@@ -41,7 +41,7 @@ export default function OrderList() {
 
         loadOrders();
 
-    }, [userId, navigate]);
+    }, [token, navigate]);
 
     if (loading) {
         return (

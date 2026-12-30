@@ -4,7 +4,9 @@ import Cart from "../models/Cart.js";
 import Product from "../models/Product.js";
 
 export const createOrder = async (req, res) => {
-    const { userId, address, paymentMethod } = req.body;
+    const { address, paymentMethod } = req.body;
+
+    const userId = req.user.id;
 
     try {
         const cart = await Cart.findOne({ userId })

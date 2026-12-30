@@ -4,6 +4,6 @@ const router = express.Router();
 
 router.post('/add', saveAddrress);
 
-router.get('/:userId', getAddresses);
+router.get('/', getAddresses);
 
 export default router;

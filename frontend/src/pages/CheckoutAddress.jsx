@@ -4,7 +4,7 @@ import { useNavigate } from "react-router";
 import api from "../api/axios.js";
 
 export default function CheckoutAddress() {
-    const userId = localStorage.getItem("userId");
+    const token = localStorage.getItem("token");
     const navigate = useNavigate();
 
     const [form, setForm] = useState({
@@ -34,8 +34,7 @@ export default function CheckoutAddress() {
 
         try {
             const res = await api.post("/address/add", {
-                ...form,
-                userId,
+                ...form
             });
 
             if (res.status === 200 || res.status === 201) {

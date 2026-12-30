@@ -4,7 +4,7 @@ import { Link, useNavigate } from "react-router";
 import api from '../api/axios.js';
 
 export default function Cart() {
-    const userId = localStorage.getItem('userId');
+    const token = localStorage.getItem('token');
     const navigate = useNavigate();
 
     const [cart, setCart] = useState(null);
@@ -12,7 +12,7 @@ export default function Cart() {
     const [error, setError] = useState('');
 
     useEffect(() => {
-        if (!userId) {
+        if (!token) {
             navigate('/login');
             return;
         }
@@ -22,7 +22,7 @@ export default function Cart() {
 
     const loadCart = async () => {
         try {
-            const res = await api.get(`/cart/${userId}`);
+            const res = await api.get(`/cart`);
             setCart(res.data.cart);
         } catch (error) {
             setError(
@@ -40,7 +40,6 @@ export default function Cart() {
     const removeItem = async (productId) => {
         try {
             await api.post('/cart/remove', {
-                userId,
                 productId,
             });
 
@@ -60,7 +59,6 @@ export default function Cart() {
 
         try {
             await api.post('/cart/update', {
-                userId,
                 productId,
                 quantity,
             });
@@ -177,7 +175,7 @@ export default function Cart() {
                                 onClick={() =>
                                     removeItem(item.productId._id)
                                 }
-                                className="text-red-500 mt-3"
+                                className="text-red-500 mt-3 cursor-pointer"
                             >
                                 Remove
                             </button>

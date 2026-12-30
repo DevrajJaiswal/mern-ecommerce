@@ -10,7 +10,7 @@ export default function ProductDetails() {
   const [product, setProduct] = useState(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
-  const userId = localStorage.getItem('userId');
+  const token = localStorage.getItem('token');
 
   useEffect(() => {
     const controller = new AbortController();
@@ -52,13 +52,12 @@ export default function ProductDetails() {
   }, [productId]);
 
   const addToCart = async (productId) => {
-    if (!userId) {
+    if (!token) {
       alert('Please login to add itmes in your cart.');
       return;
     }
     try {
       const res = await api.post('/cart/add', {
-        userId,
         productId
       })
 

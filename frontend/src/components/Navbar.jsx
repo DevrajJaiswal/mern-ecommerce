@@ -7,17 +7,17 @@ export default function Navbar() {
     const navigate = useNavigate();
 
     const [cartCount, setCartCount] = useState(0);
-    const userId = localStorage.getItem('userId');
+    const token = localStorage.getItem('token');
 
     useEffect(() => {
         const loadCart = async () => {
-            if (!userId) {
+            if (!token) {
                 setCartCount(0);
                 return;
             }
 
             try {
-                const response = await api.get(`/cart/${userId}`);
+                const response = await api.get("/cart");
 
                 const total = response.data.cart.items.reduce(
                     (sum, item) => sum + item.quantity,
@@ -39,7 +39,7 @@ export default function Navbar() {
             window.removeEventListener('cartUpdated', loadCart);
         };
         
-    }, [userId]);
+    }, [token]);
 
     const logout = () => {
         localStorage.clear();
@@ -66,7 +66,7 @@ export default function Navbar() {
                     )}
                 </Link>
 
-                {!userId ? (
+                {!token ? (
                     <>
                         <Link to="/login">Login</Link>
                         <Link to="/signup">Signup</Link>

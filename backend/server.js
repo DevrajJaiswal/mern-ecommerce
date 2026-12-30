@@ -7,6 +7,7 @@ import productRoutes from './routes/productRoutes.js';
 import cartRoutes from './routes/cartRoutes.js';
 import addressRoute from "./routes/addressRoutes.js";
 import orderRouter from "./routes/orderRoutes.js";
+import { protect } from "./middleware/authMiddleware.js";
 
 dotenv.config();
 
@@ -16,9 +17,9 @@ app.use(express.json());
 
 app.use('/api/auth', authRoutes);
 app.use('/api/products', productRoutes);
-app.use('/api/cart', cartRoutes);
-app.use('/api/address', addressRoute);
-app.use('/api/orders', orderRouter);
+app.use('/api/cart', protect, cartRoutes);
+app.use('/api/address', protect, addressRoute);
+app.use('/api/orders', protect, orderRouter);
 connectDB();
 
 app.get('/', (req, res) => {

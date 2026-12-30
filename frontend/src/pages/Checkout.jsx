@@ -4,7 +4,7 @@ import api from "../api/axios.js";
 import { useNavigate } from "react-router";
 
 export default function Checkout() {
-    const userId = localStorage.getItem("userId");
+    const token = localStorage.getItem("token");
 
     const [address, setAddress] = useState([]);
     const [cart, setCart] = useState(null);
@@ -14,7 +14,7 @@ export default function Checkout() {
     const navigate = useNavigate();
 
     useEffect(() => {
-        if (!userId) {
+        if (!token) {
             navigate('/login');
             return;
         }
@@ -22,8 +22,8 @@ export default function Checkout() {
         const fetchCheckoutDetails = async () => {
             try {
                 const [cartRes, addressRes] = await Promise.all([
-                    api.get(`/cart/${userId}`),
-                    api.get(`/address/${userId}`)
+                    api.get("/cart"),
+                    api.get("/address")
                 ]);
 
                 if (cartRes.data.cart.items.length === 0) {
@@ -41,7 +41,7 @@ export default function Checkout() {
         };
 
         fetchCheckoutDetails();
-    }, [userId]);
+    }, [token]);
 
     const placeOrder = async () => {
         if (!selectedAddress) {
@@ -55,7 +55,6 @@ export default function Checkout() {
 
         try {
             const res = await api.post('/orders/create', {
-                userId,
                 address: addr,
                 paymentMethod: "COD"
             });

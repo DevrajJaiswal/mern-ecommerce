@@ -8,7 +8,7 @@ Router.post('/add', addToCart);
 
 Router.post('/update', updateItemQuantity);
 
-Router.get('/:userId', getCart);
+Router.get('/', getCart);
 
 Router.post('/remove', removeItem);
 

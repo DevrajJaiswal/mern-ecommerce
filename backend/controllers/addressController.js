@@ -2,7 +2,9 @@ import Address from "../models/Address.js";
 
 export const saveAddrress = async (req, res) => {
     try {
-        const { userId, fullName, phoneNumber, addressLine, city, state, pincode, landmark } = req.body;
+        const { fullName, phoneNumber, addressLine, city, state, pincode, landmark } = req.body;
+
+        const userId = req.user.id;
 
         const address = await Address.create({ userId, fullName, phoneNumber, addressLine, city, state, pincode, landmark });
 
@@ -14,7 +16,9 @@ export const saveAddrress = async (req, res) => {
 
 export const getAddresses = async (req, res) => {
     try {
-        const address = await Address.find({ userId: req.params.userId });
+        const userId = req.user.id;
+
+        const address = await Address.find({ userId});
 
         return res.status(200).json({ message: 'Address successfully found', address })
     } catch (error) {

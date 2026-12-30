@@ -3,7 +3,7 @@ import { useNavigate } from "react-router";
 import api from "../api/axios.js";
 
 export default function OrderHistory() {
-    const userId = localStorage.getItem("userId");
+    const token = localStorage.getItem("token");
 
     const [orders, setOrders] = useState([]);
     const [error, setError] = useState("");
@@ -12,7 +12,7 @@ export default function OrderHistory() {
     const navigate = useNavigate();
 
     useEffect(() => {
-        if (!userId) {
+        if (!token) {
             navigate("/login");
             return;
         }
@@ -22,7 +22,7 @@ export default function OrderHistory() {
                 setLoading(true);
                 setError("");
 
-                const res = await api.get(`/orders/${userId}`);
+                const res = await api.get("/orders");
 
                 setOrders(res.data.orders || []);
 
@@ -41,7 +41,7 @@ export default function OrderHistory() {
 
         loadOrders();
 
-    }, [userId]);
+    }, [token]);
 
     if (loading) {
         return (
