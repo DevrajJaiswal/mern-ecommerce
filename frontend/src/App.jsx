@@ -16,6 +16,7 @@ import OrderList from "./admin/OrderList.jsx";
 import OrderHistory from "./pages/OrderHistory.jsx";
 import OrderDetails from "./pages/OrderDetails.jsx";
 import AdminOrderDetials from "./admin/AdminOrderDetails.jsx";
+import NotFound from "./pages/NotFound.jsx";
 
 function Layout() {
   return (
@@ -93,6 +94,10 @@ const router = createBrowserRouter([
       {
         path: "/checkout/success/:orderId",
         element: <CheckoutSuccess/>
+      },
+      {
+        path: "*",
+        element: <NotFound/>
       },
     ]
   }

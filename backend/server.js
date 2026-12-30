@@ -29,6 +29,13 @@ app.get('/health', (req, res) => {
     res.send(`Server is running on port ${process.env.PORT || 5000}`);
 });
 
+app.use((req, res) => {
+    res.status(404).json({
+        success: false,
+        message: "API route not found"
+    });
+});
+
 const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, () => {
