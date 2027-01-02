@@ -3,11 +3,14 @@ import dotenv from "dotenv";
 import cors from "cors";
 import connectDB from "./config/db.js";
 import authRoutes from "./routes/authRoutes.js";
+import adminAuthRoutes from "./routes/admin/authRoutes.js";
 import productRoutes from './routes/productRoutes.js';
+import adminProductRoutes from './routes/admin/productRoutes.js';
 import cartRoutes from './routes/cartRoutes.js';
 import addressRoute from "./routes/addressRoutes.js";
 import orderRouter from "./routes/orderRoutes.js";
-import { protect } from "./middleware/authMiddleware.js";
+import adminOrderRouter from "./routes/admin/orderRoutes.js";
+import { protect, protectAdmin } from "./middleware/authMiddleware.js";
 
 dotenv.config();
 
@@ -16,10 +19,13 @@ app.use(cors());
 app.use(express.json());
 
 app.use('/api/auth', authRoutes);
-app.use('/api/products', productRoutes);
+app.use('/api/admin/auth', adminAuthRoutes);
+app.use('/api/admin/products', protectAdmin, adminProductRoutes);
+app.use('/api/products', protect, productRoutes);
 app.use('/api/cart', protect, cartRoutes);
 app.use('/api/address', protect, addressRoute);
 app.use('/api/orders', protect, orderRouter);
+app.use('/api/admin/orders', protectAdmin, adminOrderRouter);
 connectDB();
 
 app.get('/', (req, res) => {

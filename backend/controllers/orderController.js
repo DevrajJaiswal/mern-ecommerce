@@ -118,9 +118,11 @@ export const getOrderDetails = async (req, res) => {
     }
 };
 
-export const getAllCustomerSpecificOrders = async (req, res) => {
+export const getMyOrders = async (req, res) => {
+    const userId = req.user.id;
+
     try {
-        const orders = await Order.find({ userId: req.params.userId })
+        const orders = await Order.find({ userId })
             .sort({ createdAt: -1 });
 
         return res.status(200).json({

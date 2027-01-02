@@ -21,7 +21,7 @@ export default function ProductDetails() {
 
       try {
         const response = await api.get(
-          `/products/edit/${productId}`,
+          `/products/${productId}`,
           { signal: controller.signal }
         );
 

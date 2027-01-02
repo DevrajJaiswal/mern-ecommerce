@@ -1,7 +1,7 @@
 
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router";
-import api from "../api/axios.js";
+import api from "../../api/axios.js";
 
 export default function OrderList() {
     const [orders, setOrders] = useState([]);
@@ -22,7 +22,7 @@ export default function OrderList() {
                 setLoading(true);
                 setError("");
 
-                const res = await api.get("/orders");
+                const res = await api.get("/admin/orders");
 
                 setOrders(res.data.orders || []);
 

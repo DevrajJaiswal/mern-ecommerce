@@ -1,9 +1,9 @@
-import {signupUser, loginUser} from '../controllers/authController.js';
+import { signup, login } from '../controllers/authController.js';
 import express from 'express';
 const router = express.Router();
 
-router.post('/signup', signupUser);
+router.post('/signup', signup);
 
-router.post('/login', loginUser);
+router.post('/login', login);
 
 export default router;

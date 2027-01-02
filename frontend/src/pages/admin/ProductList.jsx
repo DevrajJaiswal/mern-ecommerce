@@ -1,6 +1,6 @@
 
 import { useState, useEffect } from "react";
-import api from "../api/axios.js";
+import api from "../../api/axios.js";
 import { Link } from "react-router";
 
 export default function ProductList() {
@@ -188,7 +188,7 @@ export default function ProductList() {
 
                                         <button
                                             onClick={() => handleDelete(product._id)}
-                                            className="flex-1 rounded-lg border border-red-200 px-3 py-2 text-sm font-semibold text-red-600 transition hover:bg-red-50"
+                                            className="flex-1 rounded-lg border border-red-200 px-3 py-2 text-sm font-semibold text-red-600 transition hover:bg-red-50 cursor-pointer"
                                         >
                                             Delete
                                         </button>

@@ -1,42 +1,101 @@
-import { createBrowserRouter, Outlet, RouterProvider } from "react-router";
+import { createBrowserRouter, RouterProvider } from "react-router";
 
 import Home from "./pages/Home.jsx";
 import Login from "./pages/Login.jsx";
 import ProductDetails from "./pages/ProductDetails.jsx";
 import Signup from "./pages/Signup.jsx";
-import AddProduct from "./admin/AddProduct.jsx";
-import ProductList from "./admin/ProductList.jsx";
-import EditProduct from "./admin/EditProduct.jsx";
-import Navbar from "./components/Navbar.jsx";
+import AddProduct from "./pages/admin/AddProduct.jsx";
+import ProductList from "./pages/admin/ProductList.jsx";
+import EditProduct from "./pages/admin/EditProduct.jsx";
+import AdminLayout from "./layouts/AdminLayout.jsx";
+import CustomerLayout from "./layouts/CustomerLayout.jsx";
 import Cart from "./pages/Cart.jsx";
 import CheckoutAddress from "./pages/CheckoutAddress.jsx";
 import Checkout from "./pages/Checkout.jsx";
 import CheckoutSuccess from "./pages/CheckoutSuccess.jsx";
-import OrderList from "./admin/OrderList.jsx";
+import OrderList from "./pages/admin/OrderList.jsx";
 import OrderHistory from "./pages/OrderHistory.jsx";
 import OrderDetails from "./pages/OrderDetails.jsx";
-import AdminOrderDetials from "./admin/AdminOrderDetails.jsx";
+import AdminOrderDetials from "./pages/admin/AdminOrderDetails.jsx";
 import NotFound from "./pages/NotFound.jsx";
-
-function Layout() {
-  return (
-    <>
-      <Navbar />
-      <Outlet />
-    </>
-  )
-}
+import Dashboard from "./pages/admin/Dashboard.jsx";
+import AdminLogin from "./pages/admin/AdminLogin.jsx";
 
 const router = createBrowserRouter([
-  {
-    element: <Layout />,
+  { 
+    path: "/",
+    element: <CustomerLayout />,
     children: [
       {
-        path: "/",
+        index: true,
         element: <Home />
       },
       {
-        path: "/login",
+        path: "/products/detail/:id",
+        element: <ProductDetails />
+      },
+      {
+        path: "/products/:productId",
+        element: <ProductDetails />
+      },
+      {
+        path: "/cart",
+        element: <Cart />
+      },
+      {
+        path: "/orders",
+        element: <OrderHistory />
+      },
+      {
+        path: "/orders/:orderId",
+        element: <OrderDetails />
+      },
+      {
+        path: "/checkout-address",
+        element: <CheckoutAddress />
+      },
+      {
+        path: "/checkout",
+        element: <Checkout />
+      },
+      {
+        path: "/checkout/success/:orderId",
+        element: <CheckoutSuccess />
+      },
+    ]
+  },
+
+  // Customer Authentication routes
+  {
+    path: "/signup",
+    element: <Signup />
+  },
+  {
+    path: "/login",
+    element: <Login />
+  },
+
+  // Admin Authentication routes
+  {
+    path: "/admin/login",
+    element: <AdminLogin />
+  },
+
+  // Admin routes
+  { 
+    path: "/admin",
+    element: <AdminLayout />,
+    children: [
+      {
+        index: true,
+        element: <Dashboard />
+      },
+      {
+        path: "/admin/signup",
+        element: <Signup />
+      },
+      {
+        path: "/admin/login",
         element: <Login />
       },
       {
@@ -53,54 +112,36 @@ const router = createBrowserRouter([
       },
       {
         path: "/admin/orders",
-        element: <OrderList/>
+        element: <OrderList />
       },
       {
         path: "/admin/orders/:orderId",
-        element: <AdminOrderDetials/>
+        element: <AdminOrderDetials />
       },
       {
-        path: "/products/detail/:id",
+        path: "/admin/products/detail/:id",
         element: <ProductDetails />
       },
       {
-        path: "/products/:productId",
+        path: "/admin/products/:productId",
         element: <ProductDetails />
       },
       {
-        path: "/signup",
-        element: <Signup />
-      },
-      {
-        path: "/cart",
-        element: <Cart />
-      },
-      {
-        path: "/orders",
+        path: "/admin/orders",
         element: <OrderHistory />
       },
       {
-        path: "/orders/:orderId",
+        path: "/admin/orders/:orderId",
         element: <OrderDetails />
       },
-      {
-        path: "/checkout-address",
-        element: <CheckoutAddress/>
-      },
-      {
-        path: "/checkout",
-        element: <Checkout/>
-      },
-      {
-        path: "/checkout/success/:orderId",
-        element: <CheckoutSuccess/>
-      },
-      {
-        path: "*",
-        element: <NotFound/>
-      },
     ]
-  }
+  },
+
+  // Not found route
+  {
+    path: "*",
+    element: <NotFound />
+  },
 ]);
 
 export default function App() {

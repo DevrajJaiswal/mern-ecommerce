@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link, useNavigate, useParams } from "react-router";
-import api from "../api/axios.js";
+import api from "../../api/axios.js";
 
 export default function AdminOrderDetails() {
     const token = localStorage.getItem("token");
@@ -83,8 +83,8 @@ export default function AdminOrderDetails() {
             setMessage("");
 
             const endPoint = selectedStatus.startsWith("Return")
-                ? `/orders/return/${orderId}/status`
-                : `/orders/status/${orderId}`
+                ? `/admin/orders/return/${orderId}/status`
+                : `/admin/orders/status/${orderId}`
 
             const res = await api.put(endPoint, {
                 status: selectedStatus

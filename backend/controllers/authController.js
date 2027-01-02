@@ -5,19 +5,15 @@ import jwt from 'jsonwebtoken'
 
 const JWT_SECRET = process.env.JWT_SECRET || 'Jwt$trong$ecret';
 
-export const signupUser = async (req, res) => {
+export const signup = async (req, res) => {
     try {
-        const { name, email, password } = req.body;
+        const { name, email, password, role = "admin" } = req.body;
 
-        if (!name || !email || !password) {
+        if (!name || !email || !password || !role) {
             return { isValid: false, message: "Please provide all required fields" };
         }
 
-        if (name.length < 3) {
-            return { isValid: false, message: "Name must be at least 3 characters long" };
-        }
-
-        const { isValid, message } = validateUserInput(email, password);
+        const { isValid, message } = validateUserInput(email, password, name);
 
         if (!isValid) {
             return res.status(400).json({ message });
@@ -35,20 +31,21 @@ export const signupUser = async (req, res) => {
         const newUser = await User.create({
             name,
             email,
-            password: hashedPassword
+            password: hashedPassword,
+            role
         });
 
-        res.status(201).json({ message: "User created successfully", user: { id: newUser._id, name: newUser.name, email: newUser.email } });
+        res.status(201).json({ message: "User created successfully", user: { id: newUser._id, name: newUser.name, email: newUser.email, role: newUser.role } });
     } catch (error) {
         res.status(500).json({ message: "Internal server error" });
     }
 };
 
-export const loginUser = async (req, res) => {
+export const login = async (req, res) => {
     const { email, password } = req.body;
 
     try {
-        const { isValid, message } = validateUserInput(email, password);
+        const { isValid, message } = validateUserInput(email, password, null);
 
         if (!isValid) {
             return res.status(400).json({ message });
@@ -64,22 +61,26 @@ export const loginUser = async (req, res) => {
             return res.status(401).json({ message: "Invalid credentials" });
         }
 
-        const token = jwt.sign({ id: user._id, email: user.email }, JWT_SECRET, { expiresIn: '1h' });
+        const token = jwt.sign({ id: user._id, email: user.email, role: user.role }, JWT_SECRET, { expiresIn: '1h' });
 
-        res.status(200).json({ message: "Login successful", token, user: { id: user._id, name: user.name, email: user.email } });
+        res.status(200).json({ message: "Login successful", token, user: { id: user._id, name: user.name, email: user.email, role: user.role } });
 
     } catch (error) {
         res.status(500).json({ message: "Internal server error" });
     }
 }
 
-function validateUserInput(email, password) {
+function validateUserInput(email, password, name) {
     if (!validator.isEmail(email)) {
         return { isValid: false, message: "Please enter a valid email address" };
     }
 
     if (password.length < 6) {
         return { isValid: false, message: "Password must be at least 6 characters long" };
+    }
+
+    if (name && name.length < 3) {
+        return { isValid: false, message: "Name must be at least 3 characters long" };
     }
 
     return { isValid: true, message: null };

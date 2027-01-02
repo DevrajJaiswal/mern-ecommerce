@@ -23,7 +23,6 @@ export default function OrderHistory() {
                 setError("");
 
                 const res = await api.get("/orders");
-
                 setOrders(res.data.orders || []);
 
             } catch (error) {
@@ -90,7 +89,7 @@ export default function OrderHistory() {
 
                         <button
                             onClick={() => navigate("/")}
-                            className="bg-black text-white px-6 py-3 rounded-lg hover:bg-gray-800"
+                            className="bg-black text-white px-6 py-3 rounded-lg hover:bg-gray-800 cursor-pointer"
                         >
                             Start Shopping
                         </button>

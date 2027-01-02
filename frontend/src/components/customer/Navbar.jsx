@@ -1,7 +1,7 @@
 
 import { Link, useNavigate } from 'react-router';
 import { useState, useEffect } from 'react';
-import api from '../api/axios.js';
+import api from '../../api/axios.js';
 
 export default function Navbar() {
     const navigate = useNavigate();
@@ -55,7 +55,6 @@ export default function Navbar() {
             </Link>
 
             <div className="flex items-center gap-6">
-
                 <Link to="/cart" className="relative">
                     🛒 Cart
 

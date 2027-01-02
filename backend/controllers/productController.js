@@ -12,9 +12,8 @@ export const createProduct = async (req, res) => {
     }
 }
 
-export const getProduct = async (req, res) => {
+export const getProductById = async (req, res) => {
     try {
-        console.log(req.params);
         const product = await Product.findOne({_id: req.params.id});
 
         if (product) {
@@ -25,7 +24,7 @@ export const getProduct = async (req, res) => {
     }
 }
 
-export const getProducts = async (req, res) => {
+export const getAllProducts = async (req, res) => {
     try {
         const {search, category} = req.query;
         

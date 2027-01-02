@@ -1,97 +1,43 @@
+import { useState } from "react";
+import api from '../../api/axios.js';
+import {useNavigate} from 'react-router';
 
-import { useEffect, useState } from "react";
-import { useNavigate, useParams } from "react-router";
-import api from "../api/axios.js";
-
-export default function EditProduct() {
-    const { productId } = useParams();
-    const navigate = useNavigate();
-
+export default function AddProduct () {
     const [form, setForm] = useState({
         title: "",
         description: "",
-        price: "",
-        category: "",
+        price: '',
+        category: '',
         stock: 0,
-        image: "",
+        image: ''
     });
 
-    const [error, setError] = useState("");
-    const [loading, setLoading] = useState(true);
-    const [submitting, setSubmitting] = useState(false);
+    const [error, setError] = useState(null)
+    const [loading, setLoading] = useState(false)
 
-    const fetchProduct = async () => {
-        try {
-
-            const response = await api.get(`/products/edit/${productId}`);
-
-            const product = response.data;
-
-            setForm({
-                title: product.title || "",
-                description: product.description || "",
-                price: product.price ?? "",
-                category: product.category || "",
-                stock: product.stock ?? 0,
-                image: product.image || "",
-            });
-
-        } catch (err) {
-            setError(
-                err.response?.data?.message || "Failed to fetch product."
-            );
-        } finally {
-            setLoading(false);
-        }
-    };
-
-    useEffect(() => {
-        fetchProduct();
-    }, [productId]);
+    const navigate = useNavigate();
 
     const handleChange = (e) => {
-        setForm((prev) => ({
-            ...prev,
-            [e.target.name]: e.target.value,
-        }));
+        setForm({
+            ...form,
+            [e.target.name]: e.target.value, 
+        });
     };
 
     const handleSubmit = async (e) => {
         e.preventDefault();
 
-        setError("");
-        setSubmitting(true);
-
         try {
-            await api.put(`/products/update/${productId}`, {
-                ...form,
-                price: Number(form.price),
-                stock: Number(form.stock),
-            });
-
-            alert("Product updated successfully!");
-            navigate("/admin/products");
-
+            const res = await api.post('/admin/products/add', form);
+            alert('Product Added successfully');
+            navigate('/admin/products')
         } catch (err) {
-            setError(
-                err.response?.data?.message || "Failed to update product."
-            );
-        } finally {
-            setSubmitting(false);
+
         }
+
     };
 
-    if (loading) {
-        return (
-            <div className="flex min-h-screen items-center justify-center bg-gray-50">
-                <p className="text-sm font-medium text-gray-500">
-                    Loading product details...
-                </p>
-            </div>
-        );
-    }
-
-    return (
+return (
         <div className="min-h-screen bg-gray-50 px-4 py-10">
             <div className="mx-auto max-w-3xl">
 
@@ -99,21 +45,21 @@ export default function EditProduct() {
                 <div className="mb-8">
                     <button
                         onClick={() => navigate(-1)}
-                        className="mb-4 text-sm font-medium text-gray-500 hover:text-indigo-600"
+                        className="mb-4 text-sm font-medium text-gray-500 hover:text-indigo-600 cursor-pointer"
                     >
                         ← Back
                     </button>
 
                     <h1 className="text-3xl font-bold text-gray-900">
-                        Edit Product
+                        Add New Product
                     </h1>
 
                     <p className="mt-2 text-sm text-gray-500">
-                        Update your product information and inventory.
+                        Fill in the details below to add a new product to your store.
                     </p>
                 </div>
 
-                {/* Form Card */}
+                {/* Form */}
                 <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
 
                     {error && (
@@ -171,6 +117,7 @@ export default function EditProduct() {
                                     name="price"
                                     value={form.price}
                                     onChange={handleChange}
+                                    placeholder="0.00"
                                     min="0"
                                     step="0.01"
                                     required
@@ -188,6 +135,7 @@ export default function EditProduct() {
                                     name="stock"
                                     value={form.stock}
                                     onChange={handleChange}
+                                    placeholder="0"
                                     min="0"
                                     required
                                     className="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
@@ -206,7 +154,7 @@ export default function EditProduct() {
                                 name="category"
                                 value={form.category}
                                 onChange={handleChange}
-                                placeholder="Enter category"
+                                placeholder="e.g. Electronics, Clothing"
                                 required
                                 className="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
                             />
@@ -248,18 +196,18 @@ export default function EditProduct() {
 
                             <button
                                 type="button"
-                                onClick={() => navigate("/admin/products")}
-                                className="rounded-lg border border-gray-300 px-6 py-3 text-sm font-semibold text-gray-700 transition hover:bg-gray-50"
+                                onClick={() => navigate(-1)}
+                                className="rounded-lg border border-gray-300 px-6 py-3 text-sm font-semibold text-gray-700 transition hover:bg-gray-50 cursor-pointer"
                             >
                                 Cancel
                             </button>
 
                             <button
                                 type="submit"
-                                disabled={submitting}
-                                className="rounded-lg bg-indigo-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60"
+                                disabled={loading}
+                                className="rounded-lg bg-indigo-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
                             >
-                                {submitting ? "Updating..." : "Update Product"}
+                                {loading ? "Adding Product..." : "Add Product"}
                             </button>
 
                         </div>
